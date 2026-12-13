@@ -127,7 +127,7 @@ class PreCompiler(MixerClass):
                 logical_opcode = opcode_table[opcode]
                 opcode_num = self.opcodes.index(logical_opcode)
 
-            elif opcode in ["add", "mov", "sub"]:
+            elif opcode in ["add", "mov", "sub", "mul", "lshift", "rshift", "xor", "or", "and"]:
                 if len(args) != 2:
                     logs.fatal(f"{opcode.upper()} expects 2 operands at line {self.line}.")
                     exit(-1)

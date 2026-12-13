@@ -75,12 +75,24 @@ class BepesVM:
             if self.opcodes[opcode] == 4:
                 value, lng = self._get_operand_value(IP + 9)
                 return value
-            elif self.opcodes[opcode] in [0, 255, 137]:
+            elif self.opcodes[opcode] in [0, 255, 137, 73, 449, 16, 404, 356, 108]:
                 register = self.memory.read(IP + 9, 4)
                 value, lng = self._get_operand_value(IP + 13)
                 if self.opcodes[opcode] == 255:
                     value = self.registers[register] + value
                 elif self.opcodes[opcode] == 137:
+                    value = self.registers[register] - value
+                elif self.opcodes[opcode] == 73:
+                    value = self.registers[register] * value
+                elif self.opcodes[opcode] == 449:
+                    value = self.registers[register] << value
+                elif self.opcodes[opcode] == 16:
+                    value = self.registers[register] >> value
+                elif self.opcodes[opcode] == 404:
+                    value = self.registers[register] ^ value
+                elif self.opcodes[opcode] == 356:
+                    value = self.registers[register] - value
+                elif self.opcodes[opcode] == 108:
                     value = self.registers[register] - value
                 self.registers[register] = value
                 length = 13 + lng

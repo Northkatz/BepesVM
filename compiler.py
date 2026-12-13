@@ -15,7 +15,13 @@ opcode_table = {
     "cmp": 54,
     "jz": 420,
     "jl": 357,
-    "jg": 360
+    "jg": 360,
+    "mul": 73,
+    "lshift": 449,
+    "rshift": 16,
+    "xor": 404,
+    "and": 356,
+    "or": 108,
 }
 init(logs, opcode_table)
 
@@ -148,7 +154,7 @@ class BepesVMCompiler(MixerClass):
 
                 length += 107
 
-            elif opcode in ["add", "mov", "sub"]:
+            elif opcode in ["add", "mov", "sub", "mul", "lshift", "rshift", "xor", "or", "and"]:
                 logical_opcode = opcode_table[opcode]
 
                 opcode_num = self.opcodes.index(logical_opcode)
